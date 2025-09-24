@@ -1,17 +1,36 @@
-import React from 'react';
-import { SafeAreaView } from 'react-native';
-// Import one of your components
-import CounterApp from './CounterApp';
-import ColorChangerApp from './ColorChangerApp';
+import React, { useState } from 'react';
+import { View, Button, StyleSheet } from 'react-native';
+import ChatScreen from './ChatScreen';
+import CommentSection from './CommentSection';
 
-const App = () => {
+export default function App() {
+  const [activeScreen, setActiveScreen] = useState('chat');
+
   return (
-    <SafeAreaView style={{ flex: 1 }}>
-      {/* Show either component */}
-      <CounterApp />
-      {/* <ColorChangerApp /> */}
-    </SafeAreaView>
-  );
-};
+    <View style={styles.container}>
+      {/* Navigation Bar */}
+      <View style={styles.navBar}>
+        <Button title="Chatbot" onPress={() => setActiveScreen('chat')} />
+        <Button title="Comments" onPress={() => setActiveScreen('comments')} />
+      </View>
 
-export default App;
+      {/* Display the Active Screen */}
+      <View style={{ flex: 1 }}>
+        {activeScreen === 'chat' ? <ChatScreen /> : <CommentSection />}
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#fff',
+  },
+  navBar: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    backgroundColor: '#ddd',
+    padding: 10,
+  },
+});
